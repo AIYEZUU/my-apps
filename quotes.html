@@ -5,122 +5,183 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>个人语录</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: #f5f5f7;
+  background: #f7f7f9;
   color: #1d1d1f;
   min-height: 100vh;
-  padding-bottom: 80px;
+  padding-bottom: 90px;
 }
 .header {
   background: #fff;
-  padding: 16px;
-  text-align: center;
-  font-size: 18px;
-  font-weight: 600;
-  border-bottom: 1px solid #e5e5ea;
+  padding: 14px 16px;
+  border-bottom: 1px solid #ececf0;
   position: sticky;
   top: 0;
   z-index: 10;
 }
-.list { padding: 12px; }
-.card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 16px;
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-  position: relative;
 }
-.card-text {
-  font-size: 16px;
-  line-height: 1.7;
-  word-break: break-word;
-}
-.card-date {
-  margin-top: 10px;
-  font-size: 12px;
-  color: #8e8e93;
-}
-.card-del {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+.header-title { font-size: 19px; font-weight: 700; }
+.header-actions { display: flex; gap: 6px; }
+.icon-btn {
   background: none;
   border: none;
-  color: #ff3b30;
-  font-size: 14px;
-  padding: 4px 8px;
+  font-size: 13px;
+  color: #6e6e73;
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.icon-btn:active { background: #f0f0f2; }
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #f0f0f2;
+  border-radius: 10px;
+  padding: 9px 12px;
+  gap: 8px;
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+}
+.list { padding: 14px 12px; }
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 18px 18px 44px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  position: relative;
+  transition: transform .15s;
+}
+.card:active { transform: scale(.985); }
+.card::before {
+  content: '"';
+  position: absolute;
+  left: 14px;
+  top: 6px;
+  font-size: 40px;
+  font-family: Georgia, serif;
+  color: #d8d8de;
+  line-height: 1;
+}
+.card-text {
+  font-size: 17px;
+  line-height: 1.85;
+  word-break: break-word;
+  white-space: pre-wrap;
 }
 .empty {
   text-align: center;
-  color: #8e8e93;
-  padding: 60px 20px;
-  font-size: 15px;
+  color: #a0a0a5;
+  padding: 70px 20px;
 }
+.empty-icon { font-size: 44px; margin-bottom: 16px; opacity: .5; }
+.empty-text { font-size: 15px; line-height: 1.8; }
 .add-btn {
   position: fixed;
   right: 20px;
-  bottom: 24px;
-  width: 56px;
-  height: 56px;
+  bottom: 26px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background: #007aff;
   color: #fff;
   border: none;
-  font-size: 28px;
-  box-shadow: 0 4px 12px rgba(0,122,255,0.4);
+  font-size: 30px;
+  font-weight: 300;
+  box-shadow: 0 6px 16px rgba(0,122,255,.35);
+  z-index: 15;
 }
 .mask {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.4);
+  background: rgba(0,0,0,.45);
   z-index: 20;
+  align-items: flex-end;
 }
 .mask.show { display: flex; }
 .panel {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
+  width: 100%;
   background: #fff;
-  border-radius: 16px 16px 0 0;
-  padding: 20px 16px 28px;
+  border-radius: 18px 18px 0 0;
+  padding: 20px 16px 30px;
+  animation: up .25s;
 }
-.panel h3 { font-size: 17px; margin-bottom: 14px; text-align: center; }
+@keyframes up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.panel h3 { font-size: 17px; margin-bottom: 14px; text-align: center; font-weight: 600; }
 textarea {
   width: 100%;
-  height: 120px;
-  border: 1px solid #d1d1d6;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 16px;
+  height: 140px;
+  border: 1px solid #e0e0e5;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 17px;
+  line-height: 1.8;
   font-family: inherit;
   resize: none;
   outline: none;
+  background: #fafafa;
 }
-textarea:focus { border-color: #007aff; }
+textarea:focus { border-color: #007aff; background: #fff; }
 .btn-row { display: flex; gap: 10px; margin-top: 16px; }
-.btn {
-  flex: 1;
-  padding: 13px;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-}
-.btn-cancel { background: #e5e5ea; color: #1d1d1f; }
+.btn { flex: 1; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 500; }
+.btn-cancel { background: #f0f0f2; color: #1d1d1f; }
 .btn-save { background: #007aff; color: #fff; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 99;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+#fileInput { display: none; }
 </style>
 </head>
 <body>
 
-<div class="header">个人语录</div>
+<div class="header">
+  <div class="header-top">
+    <div class="header-title">个人语录</div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="randomOne()">🎲 回顾</button>
+      <button class="icon-btn" onclick="exportData()">导出</button>
+      <button class="icon-btn" onclick="document.getElementById('fileInput').click()">导入</button>
+    </div>
+  </div>
+  <div class="search-box">
+    <span style="color:#a0a0a5;font-size:14px">🔍</span>
+    <input type="text" id="search" placeholder="搜索语录..." oninput="render()">
+  </div>
+</div>
+
 <div class="list" id="list"></div>
 <button class="add-btn" onclick="openPanel()">+</button>
 
 <div class="mask" id="mask">
   <div class="panel">
-    <h3>添加语录</h3>
+    <h3 id="panelTitle">添加语录</h3>
     <textarea id="input" placeholder="写下此刻的想法..."></textarea>
     <div class="btn-row">
       <button class="btn btn-cancel" onclick="closePanel()">取消</button>
@@ -129,9 +190,14 @@ textarea:focus { border-color: #007aff; }
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
+<input type="file" id="fileInput" accept=".json" onchange="importData(event)">
+
 <script>
 const KEY = 'my_quotes_v1';
 let data = [];
+let editIndex = -1;
+let pressTimer = null;
 
 function load() {
   try { data = JSON.parse(localStorage.getItem(KEY)) || []; }
@@ -139,17 +205,31 @@ function load() {
   render();
 }
 
+function persist() { localStorage.setItem(KEY, JSON.stringify(data)); }
+
 function render() {
+  const kw = document.getElementById('search').value.trim().toLowerCase();
   const list = document.getElementById('list');
-  if (!data.length) {
-    list.innerHTML = '<div class="empty">还没有语录<br>点右下角 + 添加第一条</div>';
+  const shown = data
+    .map((item, i) => ({ item, i }))
+    .filter(x => !kw || x.item.text.toLowerCase().includes(kw));
+
+  if (!shown.length) {
+    list.innerHTML = data.length
+      ? '<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">没有找到相关内容</div></div>'
+      : '<div class="empty"><div class="empty-icon">✍️</div><div class="empty-text">还没有语录<br>点右下角 + 写下第一条</div></div>';
     return;
   }
-  list.innerHTML = data.map((item, i) => `
-    <div class="card">
+
+  list.innerHTML = shown.map(({ item, i }) => `
+    <div class="card"
+         ontouchstart="startPress(${i})"
+         ontouchend="cancelPress()"
+         ontouchmove="cancelPress()"
+         onmousedown="startPress(${i})"
+         onmouseup="cancelPress()"
+         onclick="tapCard(${i})">
       <div class="card-text">${escapeHtml(item.text)}</div>
-      <div class="card-date">${item.date}</div>
-      <button class="card-del" onclick="del(${i})">删除</button>
     </div>
   `).join('');
 }
@@ -160,33 +240,110 @@ function escapeHtml(s) {
   }[c]));
 }
 
-function openPanel() {
-  document.getElementById('input').value = '';
+function startPress(i) {
+  pressTimer = setTimeout(() => {
+    pressTimer = null;
+    del(i);
+  }, 600);
+}
+
+function cancelPress() {
+  if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+}
+
+function tapCard(i) {
+  if (pressTimer) return;
+  openPanel(i);
+}
+
+function openPanel(i = -1) {
+  editIndex = i;
+  document.getElementById('panelTitle').textContent = i >= 0 ? '编辑语录' : '添加语录';
+  document.getElementById('input').value = i >= 0 ? data[i].text : '';
   document.getElementById('mask').classList.add('show');
-  setTimeout(() => document.getElementById('input').focus(), 100);
+  setTimeout(() => document.getElementById('input').focus(), 150);
 }
 
 function closePanel() {
   document.getElementById('mask').classList.remove('show');
+  document.getElementById('input').blur();
 }
 
 function save() {
   const text = document.getElementById('input').value.trim();
-  if (!text) { alert('内容不能为空'); return; }
-  const d = new Date();
-  const date = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  data.unshift({ text, date });
-  localStorage.setItem(KEY, JSON.stringify(data));
+  if (!text) { toast('内容不能为空'); return; }
+  if (editIndex >= 0) {
+    data[editIndex].text = text;
+  } else {
+    data.unshift({ text, date: Date.now() });
+  }
+  persist();
   closePanel();
   render();
+  toast(editIndex >= 0 ? '已保存' : '已添加');
+  editIndex = -1;
 }
 
 function del(i) {
-  if (!confirm('确定删除这条语录？')) return;
+  if (!confirm('删除这条语录？')) return;
   data.splice(i, 1);
-  localStorage.setItem(KEY, JSON.stringify(data));
+  persist();
   render();
+  toast('已删除');
 }
+
+function randomOne() {
+  if (!data.length) { toast('还没有语录'); return; }
+  const item = data[Math.floor(Math.random() * data.length)];
+  alert(item.text);
+}
+
+function exportData() {
+  if (!data.length) { toast('没有可导出的内容'); return; }
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '我的语录_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('已导出 ' + data.length + ' 条');
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const arr = JSON.parse(ev.target.result);
+      if (!Array.isArray(arr)) throw 0;
+      const old = data.length;
+      arr.forEach(x => {
+        if (x && x.text && !data.some(d => d.text === x.text)) {
+          data.push({ text: x.text, date: x.date || Date.now() });
+        }
+      });
+      persist();
+      render();
+      toast('导入成功，新增 ' + (data.length - old) + ' 条');
+    } catch(err) { toast('文件格式不正确'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+document.getElementById('mask').addEventListener('click', e => {
+  if (e.target.id === 'mask') closePanel();
+});
 
 load();
 </script>
