@@ -1,1 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>想通了</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f7f7f9;
+  color: #1d1d1f;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+.header {
+  background: #fff;
+  padding: 14px 16px;
+  border-bottom: 1px solid #ececf0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-title { font-size: 19px; font-weight: 700; }
+.header-count { font-size: 13px; color: #a0a0a5; }
+.tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1px solid #ececf0;
+  padding: 0 16px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  font-size: 15px;
+  color: #8e8e93;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  font-family: inherit;
+}
+.tab.on { color: #007aff; border-bottom-color: #007aff; font-weight: 600; }
+.list { padding: 14px 12px; }
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.card.done { opacity: .55; }
+.card.done .card-text { text-decoration: line-through; color: #8e8e93; }
+.check {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  border: 2px solid #d1d1d6;
+  background: none;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  padding: 0;
+}
+.check.on { background: #34c759; border-color: #34c759; }
+.card-body { flex: 1; }
+.card-text {
+  font-size: 17px;
+  line-height: 1.8;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.card-del {
+  background: none;
+  border: none;
+  color: #c7c7cc;
+  font-size: 18px;
+  padding: 0 4px;
+  margin-top: 2px;
+}
+.empty {
+  text-align: center;
+  color: #a0a0a5;
+  padding: 70px 20px;
+}
+.empty-icon { font-size: 44px; margin-bottom: 16px; opacity: .5; }
+.empty-text { font-size: 15px; line-height: 1.9; }
+.add-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 26px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #007aff;
+  color: #fff;
+  border: none;
+  font-size: 30px;
+  font-weight: 300;
+  box-shadow: 0 6px 16px rgba(0,122,255,.35);
+  z-index: 15;
+}
+.mask {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 20;
+  align-items: flex-end;
+}
+.mask.show { display: flex; }
+.panel {
+  width: 100%;
+  background: #fff;
+  border-radius: 18px 18px 0 0;
+  padding: 20px 16px 30px;
+  animation: up .25s;
+}
+@keyframes up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.panel h3 { font-size: 17px; margin-bottom: 6px; text-align: center; font-weight: 600; }
+.panel p { font-size: 13px; color: #a0a0a5; text-align: center; margin-bottom: 14px; }
+textarea {
+  width: 100%;
+  height: 130px;
+  border: 1px solid #e0e0e5;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 17px;
+  line-height: 1.8;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  background: #fafafa;
+}
+textarea:focus { border-color: #007aff; background: #fff; }
+.btn-row { display: flex; gap: 10px; margin-top: 16px; }
+.btn { flex: 1; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 500; }
+.btn-cancel { background: #f0f0f2; color: #1d1d1f; }
+.btn-save { background: #007aff; color: #fff; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 110px;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  z-index: 99;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
 
+<div class="header">
+  <div class="header-title">想通了</div>
+  <div class="header-count" id="count"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" id="tabTodo" onclick="switchTab(false)">未解</button>
+  <button class="tab" id="tabDone" onclick="switchTab(true)">想通了</button>
+</div>
+
+<div class="list" id="list"></div>
+<button class="add-btn" onclick="openPanel()">+</button>
+
+<div class="mask" id="mask">
+  <div class="panel">
+    <h3>写下来</h3>
+    <p>不用急着解决，先放这儿</p>
+    <textarea id="input" placeholder="心里在纠结什么..."></textarea>
+    <div class="btn-row">
+      <button class="btn btn-cancel" onclick="closePanel()">取消</button>
+      <button class="btn btn-save" onclick="save()">记下</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'my_thinking_v1';
+let data = [];
+let showDone = false;
+
+function load() {
+  try { data = JSON.parse(localStorage.getItem(KEY)) || []; }
+  catch(e) { data = []; }
+  render();
+}
+
+function persist() { localStorage.setItem(KEY, JSON.stringify(data)); }
+
+function switchTab(v) {
+  showDone = v;
+  document.getElementById('tabTodo').classList.toggle('on', !v);
+  document.getElementById('tabDone').classList.toggle('on', v);
+  render();
+}
+
+function render() {
+  const list = document.getElementById('list');
+  const shown = data
+    .map((item, i) => ({ item, i }))
+    .filter(x => !!x.item.done === showDone);
+
+  const todoCount = data.filter(d => !d.done).length;
+  const doneCount = data.filter(d => d.done).length;
+  document.getElementById('count').textContent =
+    todoCount ? todoCount + ' 件未解' : (doneCount ? '都解决了' : '');
+
+  if (!shown.length) {
+    list.innerHTML = showDone
+      ? '<div class="empty"><div class="empty-icon">🌱</div><div class="empty-text">还没有想通的事<br>慢慢来</div></div>'
+      : '<div class="empty"><div class="empty-icon">💭</div><div class="empty-text">心里没有悬着的事<br>挺好的</div></div>';
+    return;
+  }
+
+  list.innerHTML = shown.map(({ item, i }) => `
+    <div class="card ${item.done ? 'done' : ''}">
+      <button class="check ${item.done ? 'on' : ''}" onclick="toggle(${i})">${item.done ? '✓' : ''}</button>
+      <div class="card-body" onclick="toggle(${i})">
+        <div class="card-text">${escapeHtml(item.text)}</div>
+      </div>
+      <button class="card-del" onclick="del(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function toggle(i) {
+  data[i].done = !data[i].done;
+  if (data[i].done) data[i].doneAt = Date.now();
+  persist();
+  render();
+  toast(data[i].done ? '想通了' : '放回未解');
+}
+
+function del(i) {
+  if (!confirm('删掉这条？')) return;
+  data.splice(i, 1);
+  persist();
+  render();
+}
+
+function openPanel() {
+  document.getElementById('input').value = '';
+  document.getElementById('mask').classList.add('show');
+  setTimeout(() => document.getElementById('input').focus(), 150);
+}
+
+function closePanel() {
+  document.getElementById('mask').classList.remove('show');
+  document.getElementById('input').blur();
+}
+
+function save() {
+  const text = document.getElementById('input').value.trim();
+  if (!text) { toast('写点什么吧'); return; }
+  data.unshift({ text, done: false, at: Date.now() });
+  persist();
+  closePanel();
+  if (showDone) switchTab(false);
+  render();
+  toast('已记下');
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+document.getElementById('mask').addEventListener('click', e => {
+  if (e.target.id === 'mask') closePanel();
+});
+
+load();
+</script>
+</body>
+</html>
